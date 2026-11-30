@@ -473,7 +473,7 @@
     "href": "index-OBON-20261201.html#structure-an-edna-dataset-in-r-1",
     "title": "Publishing eDNA Data in OBIS",
     "section": "Structure an eDNA Dataset in R",
-    "text": "Structure an eDNA Dataset in R\nOBIS R tutorial: Transform raw DNA data into a Darwin Core-compliant dataset\nPlease install R, R studio, and the following packages:\ndplyr | tidyr | BiocManager |\nreadxl | purrr | Biostrings |\nrmarkdown | leaflet | obistools |\nlubridate | | dwcawriter |\nInstructions to install these can be found at iobis.github.io/edna-training-beginner-track/ &gt; Episode 4: Structure an eDNA dataset\n\n…"
+    "text": "Structure an eDNA Dataset in R\nOBIS R tutorial: Transform raw DNA data into a Darwin Core-compliant dataset\nPlease install R, R studio, and the following packages:\n\n\n\nWrangling\nImport/Export\nDNA\nOBIS\n\n\n\n\ndplyr\nreadxl\nBiocManager\nobistools\n\n\ntidyr\nrmarkdown\nBiostrings\ndwcawriter\n\n\npurrr\nleaflet\n\n\n\n\nlubridate\n\n\n\n\n\n\nInstructions to install these can be found at iobis.github.io/edna-training-beginner-track/ &gt; Episode 4: Structure an eDNA dataset\n\n…"
   },
   {
     "objectID": "index-OBON-20261201.html#what-can-fair-data-do",
