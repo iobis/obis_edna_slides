@@ -3,17 +3,10 @@
 
 Please install R, R studio, and the following packages:
 
-- dplyr
-- readxl
-- rmarkdown
-- lubridate
-- tidyr
-- purrr
-- leaflet
-- BiocManager
-- Biostrings
-- obistools
-- dwcawriter
+| dplyr | tidyr | BiocManager |
+| readxl | purrr | Biostrings |
+| rmarkdown | leaflet | obistools |
+| lubridate |  | dwcawriter |
 
 Instructions to install these can be found at [iobis.github.io/edna-training-beginner-track/](https://iobis.github.io/edna-training-beginner-track/) > [Episode 4: Structure an eDNA dataset](https://iobis.github.io/edna-training-beginner-track/episodes/04-structuring-datasets.html)
 
