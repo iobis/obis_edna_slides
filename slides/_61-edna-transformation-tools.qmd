@@ -1,8 +1,20 @@
 ## How to format and transform your eDNA datasets
 
+:::: {.columns}
+
+::: {.column width="50%"}
+
 ![](assets/figure_edna_dwc_tools.png)
 
-Different tools have been developed by the global eDNA network and FAIRe project to prepare, manage and transform eDNA datasets from different formats and make them ready for publication.
+:::
+
+::: {.column width="50%"}
+
+Different tools have been developed by the global eDNA network to prepare, manage and transform eDNA datasets from different formats and make them ready for publication.
+
+:::
+
+::::
 
 ::: {.notes}
 
