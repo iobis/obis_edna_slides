@@ -2,7 +2,7 @@
 title: "Publishing eDNA Data in OBIS"
 subtitle: "From sequences to a global open biodiversity record"
 author: "Emilie Boulanger, Elizabeth Lawrence, Stephen Formel, Saara Suominen"
-date: 1st December 2026
+date: 1 December 2026
 format:
   revealjs:
     include-in-header:
