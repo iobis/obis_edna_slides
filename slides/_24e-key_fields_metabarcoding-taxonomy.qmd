@@ -12,8 +12,7 @@ Step 5: 🐠 **Taxonomy**
 | Reference database + pipeline used | Occurrence table: `identificationRemarks`, `identificationReferences` <br> DNA table: `otu_db` + `sop`  |
 | Number of sequence reads per taxon & total | Occurence table: `organismQuantity`, `organismQuantityType`, & `sampleSizeValue`, `sampleSizeUnit` |
 
-⚠️ `samp_size` should be used to record the amount or size of sample (volume, mass or area) that was collected. Use this DNA table field instead of using `sampleSizeValue` in the Event table, because we are already using `sampleSizeValue` in the Occurrence table and the same field cannot be used in two different tables.
-
 ::: {.notes}
+⚠️ `samp_size` should be used to record the amount or size of sample (volume, mass or area) that was collected. Use this DNA table field instead of using `sampleSizeValue` in the Event table, because we are already using `sampleSizeValue` in the Occurrence table and the same field cannot be used in two different tables.
 This is the last step before formatting — everything captured across the last 3 slides plus this one feeds into either the Occurrence table or the DNA extension. Reference database + pipeline (e.g. "DADA2 v1.18" + "SILVA 138") matter a lot for reproducibility since taxonomy assignments can shift as databases update — this is what otu_class_appr and otu_db are for.
 :::
