@@ -12,11 +12,11 @@ Step 1:⛵ **Field Sampling**
 
 | Field Sampling | Maps to |
 |---|---|
-| Coordinates, location names | Event table: `...`, `...`, `...` |
-| Date, time | Event table: `...`, `...` |
-| Environmental measurements (temperature, salinity, depth...) | eMoF table: `...`, `...`, `...` |
-| Sampling method / gear | Event table: `...` and/or eMoF table |
-| Sample volume, filter size | DNA table: `...` , `...` |
+| Coordinates, location names | Event table: [...]{.repo}, [...]{.repo}, [...]{.repo} |
+| Date, time | Event table: [...]{.repo}, [...]{.repo} |
+| Environmental measurements (temperature, salinity, depth...) | eMoF table: [...]{.repo}, [...]{.repo}, [...]{.repo} |
+| Sampling method / gear | Event table: [...]{.repo} and/or eMoF table |
+| Sample volume, filter size | DNA table: [...]{.repo} , [...]{.repo} |
 
 ::: {.notes}
 This is where the Event core table gets populated. Environmental measurements that aren't DNA-specific (e.g. temperature, salinity) go in eMoF rather than the DNA extension — worth a quick reminder here since people sometimes want to cram everything into one table.
