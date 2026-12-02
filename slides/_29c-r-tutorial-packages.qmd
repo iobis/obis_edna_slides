@@ -1,0 +1,18 @@
+## Structure an eDNA Dataset in R
+### [OBIS R tutorial](https://iobis.github.io/edna-training-beginner-track/episodes/04-structuring-datasets.html): Transform raw DNA data into a Darwin Core-compliant dataset
+
+Please install R, R studio, and the following packages:
+
+| Wrangling | Import/Export | DNA | OBIS |
+|------|------|------|------|
+| dplyr | readxl | BiocManager | obistools |
+| tidyr | rmarkdown | Biostrings | dwcawriter |
+| purrr | leaflet |  | |
+| lubridate |  |  |   | 
+|  |  |  |   | 
+
+Instructions to install these can be found at [iobis.github.io/edna-training-beginner-track/](https://iobis.github.io/edna-training-beginner-track/) > [Episode 4: Structure an eDNA dataset](https://iobis.github.io/edna-training-beginner-track/episodes/04-structuring-datasets.html)
+
+::: notes
+...
+:::
