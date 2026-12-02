@@ -134,12 +134,7 @@
       margin-right: 0; 
     }
   </style>
-  <style>
-  #title-slide::after {
-    white-space: pre;
-    content: "FAIR eDNA Workshop: Mobilizing Data from Standards to Sharing";
-  }
-  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -220,7 +215,7 @@ Emilie Boulanger, Elizabeth Lawrence, Stephen Formel, Saara Suominen
 <p>OBIS is the world’s largest <strong>open-access repository</strong><br>for marine biodiversity data.</p>
 <p><br> <br></p>
 <div style="text-align: right;">
-<p><strong>37 nodes</strong> <br> across <strong>99 countries</strong> <br> representing <strong>1,000+ institutions</strong> <br> and <strong>6,000+ scientists</strong>.</p>
+<p><strong>36 nodes</strong> <br> across <strong>99 countries</strong> <br> representing <strong>1,000+ institutions</strong> <br> and <strong>6,000+ scientists</strong>.</p>
 </div>
 </div>
 <script>
@@ -290,6 +285,76 @@ setTimeout(() => initOBISMap('nodesmap', '#156082'), 300);
 </ul>
 <aside class="notes">
 <p>Raw sequences deposited in NCBI lack coordinates and dates — they cannot answer where or when a species was detected. OBIS, GBIF, and ALA now accept DNA-derived occurrences linked to space and time. DNA data requires special care: it is derived, depends on reference databases, and often produces many unknown sequences. The Darwin Core DNA extension preserves methodological context for future re-analysis.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="why-publish-edna-data" class="slide level2 center">
+<h2>Why publish eDNA data?</h2>
+<style>
+.reveal table {
+  font-size: 18px !important;
+  width: 100%;
+}
+.reveal table th,
+.reveal table td {
+  padding: 15px !important;
+}
+</style>
+<div class="columns" style="display: flex !important; height: 90%;">
+<div class="column" style="width:55%;">
+<p><strong>eDNA captures what other methods miss</strong></p>
+<ul>
+<li>Cryptic and rare marine taxa<br>
+</li>
+<li>Non-invasive, scalable sampling<br>
+</li>
+<li>Community-level biodiversity signals</li>
+</ul>
+<p><strong>Shared eDNA data is powerful data</strong></p>
+<ul>
+<li>Data contributes to global analyses</li>
+<li>Data has long-term value</li>
+<li><strong>Your sequences become findable</strong> via OBIS sequence search tools</li>
+</ul>
+</div><div class="column" style="width: 45%; display: flex; justify-content: center; align-items: center;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Benefit</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Open DOI</td>
+<td>Citable in publications</td>
+</tr>
+<tr class="even">
+<td>Long-term archive</td>
+<td>FAIR data</td>
+</tr>
+<tr class="odd">
+<td>Global reach</td>
+<td>OBIS + GBIF</td>
+</tr>
+<tr class="even">
+<td>Sequence search</td>
+<td>Reuse &amp; reanalysis</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<aside class="notes">
+<p>Mention the OBIS sequence search prototype at sequence.obis.org — users can search for similar sequences across all OBIS datasets. This is only possible because sequences are published in standardized form.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -710,6 +775,35 @@ setTimeout(() => initOBISMap('nodesmap', '#156082'), 300);
 </div>
 </div></div>
 </section>
+<section id="resources-for-dna-terms" class="slide level2 center">
+<h2>Resources for DNA terms</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Resource</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>DNA Extension term definitions</strong></td>
+<td><a href="https://rs.gbif.org/extension/gbif/1.0/dna_derived_data_2024-07-11.xml">rs.gbif.org/extension/gbif/1.0/dna_derived_data_2024-07-11.xml</a></td>
+</tr>
+<tr class="even">
+<td><strong>DwC Term Quick Reference Guide</strong></td>
+<td><a href="https://dwc.tdwg.org/terms/">dwc.tdwg.org/terms/</a></td>
+</tr>
+<tr class="odd">
+<td>OBIS Manual (DNA chapter)</td>
+<td><a href="https://manual.obis.org/dna_data.html">manual.obis.org/dna_data.html</a></td>
+</tr>
+<tr class="even">
+<td>GBIF DNA publishing guide</td>
+<td><a href="https://doi.org/10.35035/DOC-VF1A-NR22">doi.org/10.35035/DOC-VF1A-NR22</a></td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="from-raw-outputs-long-format" class="slide level2 center">
 <h2>From raw outputs → long format</h2>
 <p><strong>DNA data is more complex than a lat/lon + species name</strong></p>
@@ -795,6 +889,69 @@ setTimeout(() => initOBISMap('nodesmap', '#156082'), 300);
           display:block!important;
       }</style></aside>
 </section>
+<section id="dataset-structure-three-linked-tables" class="slide level2 center">
+<h2>Dataset Structure: Three Linked Tables</h2>
+<div class="columns">
+<div class="column" style="width:33%;">
+<div style="color:white; padding:14px; border-radius:8px; height:350px;">
+<p><strong>Event Core</strong></p>
+<ul>
+<li><code>eventID</code></li>
+<li><code>eventDate</code></li>
+<li><code>decimalLatitude</code></li>
+<li><code>decimalLongitude</code></li>
+<li><code>samplingProtocol</code></li>
+</ul>
+<p><em>→ the 📍where, 🕒when &amp; 🧪how of collection</em></p>
+</div>
+</div><div class="column" style="width:33%;">
+<div style="color:white; padding:14px; border-radius:8px; height:350px;">
+<p><strong>Occurrence Extension</strong></p>
+<ul>
+<li><code>occurrenceID</code></li>
+<li><code>eventID</code></li>
+<li><code>scientificName</code></li>
+<li><code>taxonID</code> (WoRMS)</li>
+<li><code>basisOfRecord</code></li>
+<li><code>occurrenceStatus</code></li>
+</ul>
+<p><em>→ what organism was detected</em> 🐠🪸🪼</p>
+</div>
+</div><div class="column" style="width:33%;">
+<div style="color:white; padding:14px; border-radius:8px; height:350px;">
+<p><strong>DNA Derived Data Ext.</strong></p>
+<ul>
+<li><code>occurrenceID</code></li>
+<li><code>DNA_sequence</code></li>
+<li><code>target_gene</code></li>
+<li><code>pcr_primer_forward</code></li>
+<li><code>pcr_primer_reverse</code></li>
+<li><code>seq_meth</code></li>
+</ul>
+<p><em>→ 🧬the molecular context</em></p>
+</div>
+</div></div>
+<p><br></p>
+<div style="text-align:center; color:#5A8FA8; font-style:italic; margin-top:10px;">
+<p>Tables linked by <code>eventID</code> and <code>occurrenceID</code></p>
+</div>
+<div style="text-align:center; color:#5A8FA8; margin-top:10px;">
+<p>Optional 4th table: <strong>eMoF</strong> for measurements and facts</p>
+</div>
+<aside class="notes">
+<p>Your published dataset consists of up to three linked tables. The Event core captures sampling events — where, when, and how. The Occurrence extension records each taxon detection. The DNA Derived Data extension carries all molecular metadata. The tables are joined by eventID and occurrenceID. This avoids repeating sampling metadata for every sequence.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="key-dwc-fields-to-include-event" class="slide level2 center">
 <h2>Key DwC fields to include: Event</h2>
 <div class="columns">
@@ -863,9 +1020,6 @@ setTimeout(() => initOBISMap('nodesmap', '#156082'), 300);
 <li><code>sop</code> — <span class="small-note">link to your protocol</span></li>
 </ul>
 <p><em>→ 🧬the molecular context</em></p>
-<div style="margin-top: 40px;">
-<p>All tables linked by <code>eventID</code> and <code>occurrenceID</code></p>
-</div>
 </div><div class="column" style="width:50%;">
 <p><a href="assets/eDNA_quickguide.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img data-src="assets/eDNA_quickguide.png"></a></p>
 <p><a href="https://manual.obis.org/dna_data.html#quick-start-guide" style="font-size:15px;">manual.obis.org/dna_data.html#quick-start-guide</a></p>
@@ -959,35 +1113,6 @@ setTimeout(() => initOBISMap('nodesmap', '#156082'), 300);
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
-</section>
-<section id="resources-for-dna-terms" class="slide level2 center">
-<h2>Resources for DNA terms</h2>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>Resource</th>
-<th>Link</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>DNA Extension term definitions</strong></td>
-<td><a href="https://rs.gbif.org/extension/gbif/1.0/dna_derived_data_2024-07-11.xml">rs.gbif.org/extension/gbif/1.0/dna_derived_data_2024-07-11.xml</a></td>
-</tr>
-<tr class="even">
-<td><strong>DwC Term Quick Reference Guide</strong></td>
-<td><a href="https://dwc.tdwg.org/terms/">dwc.tdwg.org/terms/</a></td>
-</tr>
-<tr class="odd">
-<td>OBIS Manual (DNA chapter)</td>
-<td><a href="https://manual.obis.org/dna_data.html">manual.obis.org/dna_data.html</a></td>
-</tr>
-<tr class="even">
-<td>GBIF DNA publishing guide</td>
-<td><a href="https://doi.org/10.35035/DOC-VF1A-NR22">doi.org/10.35035/DOC-VF1A-NR22</a></td>
-</tr>
-</tbody>
-</table>
 </section></section>
 <section>
 <section id="publishing-to-obis" class="title-slide slide level1 center">
@@ -1018,15 +1143,15 @@ setTimeout(() => initOBISMap('nodesmap', '#156082'), 300);
 </thead>
 <tbody>
 <tr class="odd">
-<td><a href="https://iobis.github.io/obistools/"><code>obistools</code> (R package)</a></td>
+<td><code>obistools</code> (R package)</td>
 <td>Taxonomy, geography, required fields</td>
 </tr>
 <tr class="even">
-<td><a href="https://www.gbif.org/tool/81281/gbif-data-validator">GBIF data validator</a></td>
+<td>GBIF data validator</td>
 <td>Darwin Core Archive structure</td>
 </tr>
 <tr class="odd">
-<td><a href="https://www.marinespecies.org/aphia.php?p=match">WoRMS Taxon Match Tool</a></td>
+<td>WoRMS taxon match</td>
 <td>Scientific names → AphiaIDs</td>
 </tr>
 </tbody>
@@ -1177,23 +1302,23 @@ setTimeout(() => initOBISMap('nodesmap', '#156082'), 300);
 <div style="color:white; padding:14px; border-radius:8px; margin-bottom:10px;">
 <p><strong>GBIF Metabarcoding Data Toolkit</strong></p>
 <p>Automates DwC mapping from bioinformatic outputs</p>
-<p><a href="https://mdt.gbif.org" style="color:#02C39A;">mdt.gbif.org</a></p>
+<p><span style="color:#02C39A;">gbif.org/tools/mdt</span></p>
 </div>
 <div style="color:white; padding:14px; border-radius:8px;">
 <p><strong>robis (R package)</strong></p>
 <p>Query OBIS; retrieve DNA records with <code>unnest_extension()</code></p>
-<p><a href="https://github.com/iobis/robis" style="color:#02C39A;">github.com/iobis/robis</a></p>
+<p><span style="color:#02C39A;">github.com/iobis/robis</span></p>
 </div>
 </div><div class="column" style="width:50%;">
 <div style="color:white; padding:14px; border-radius:8px; margin-bottom:10px;">
 <p><strong>obistools (R package)</strong></p>
 <p>Validation, QC, WoRMS matching, archive structure checks</p>
-<p><a href="https://github.com/iobis/obistools" style="color:#02C39A;">github.com/iobis/obistools</a></p>
+<p><span style="color:#02C39A;">github.com/iobis/obistools</span></p>
 </div>
 <div style="color:white; padding:14px; border-radius:8px;">
 <p><strong>OBIS R tutorial</strong></p>
 <p>Transform raw DNA data into a Darwin Core-compliant dataset</p>
-<p><a href="https://iobis.github.io/edna-training-beginner-track/episodes/04-structuring-datasets.html" style="color:#02C39A;">iobis.github.io/edna-training-beginner-track</a></p>
+<p><a href="https://iobis.github.io/edna-training-beginner-track/episodes/04-structuring-datasets.html" style="color:#02C39A;">https://iobis.github.io/edna-training-beginner-track</a></p>
 </div>
 </div></div>
 <aside class="notes">
@@ -1212,8 +1337,7 @@ setTimeout(() => initOBISMap('nodesmap', '#156082'), 300);
 </section>
 <section id="structure-an-edna-dataset-in-r" class="slide level2 center">
 <h2>Structure an eDNA Dataset in R</h2>
-<h3 id="obis-r-tutorial-transform-raw-dna-data-into-a-darwin-core-compliant-dataset"><a href="https://iobis.github.io/edna-training-beginner-track/episodes/04-structuring-datasets.html">OBIS R tutorial</a>: Transform raw DNA data into a Darwin Core-compliant dataset</h3>
-<p>time: ~90 min</p>
+<p><a href="https://iobis.github.io/edna-training-beginner-track/episodes/04-structuring-datasets.html">OBIS R tutorial</a>: Transform raw DNA data into a Darwin Core-compliant dataset time: ~90 min</p>
 <p>🎯 By the end of this tutorial, you will be able to:</p>
 <ul>
 <li>Read a raw ASV table, taxonomy file, and sample metadata sheet into R.</li>
@@ -1224,6 +1348,97 @@ setTimeout(() => initOBISMap('nodesmap', '#156082'), 300);
 </ul>
 <aside class="notes">
 <p>…</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="resources-and-community" class="slide level2 center">
+<h2>Resources and community</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Resource</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OBIS Manual (DNA chapter)</td>
+<td><a href="https://manual.obis.org/dna_data.html">manual.obis.org/dna_data.html</a></td>
+</tr>
+<tr class="even">
+<td>OBIS DNA training slides (incl.&nbsp;this presentation!)</td>
+<td><a href="https://github.com/iobis/obis_edna_slides">github.com/iobis/obis_edna_slides</a></td>
+</tr>
+<tr class="odd">
+<td>OBIS eDNA data management course 🚧 <em>under construction</em></td>
+<td><a href="https://iobis.github.io/edna-training-beginner-track/">iobis.github.io/edna-training-beginner-track/</a></td>
+</tr>
+<tr class="even">
+<td>GBIF DNA publishing guide</td>
+<td><a href="https://doi.org/10.35035/DOC-VF1A-NR22">doi.org/10.35035/DOC-VF1A-NR22</a></td>
+</tr>
+<tr class="odd">
+<td>IOOS Bio Mobilization Workshop</td>
+<td><a href="https://ioos.github.io/bio_mobilization_workshop">ioos.github.io/bio_mobilization_workshop</a></td>
+</tr>
+<tr class="even">
+<td>GBIF-NA DNA Publishing Workshop</td>
+<td><a href="https://sunray1.github.io/2025-05-09-GBIF-NA-DNAPublishing">sunray1.github.io/2025-05-09-GBIF-NA-DNAPublishing</a></td>
+</tr>
+<tr class="odd">
+<td>OBIS helpdesk</td>
+<td>helpdesk@obis.org</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>The community is genuinely welcoming to beginners. The OBIS helpdesk responds quickly. The workshops listed here offer hands-on help with your own data — participants bring actual datasets and work through formatting with instructors.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="summary" class="slide level2 center">
+<h2>Summary</h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<p><strong>Three steps to publish your eDNA data:</strong></p>
+<ol type="1">
+<li><p><strong>Format</strong> — Darwin Core + DNA Derived Data Extension<br>
+<em>Long format: one row = one sequence per sample</em></p></li>
+<li><p><strong>Document</strong> — Complete EML metadata<br>
+<em>Primers, methods, bioinformatics pipeline, license</em></p></li>
+<li><p><strong>Publish</strong> — Through your OBIS node IPT<br>
+<em>Get a DOI. Be cited. Join the global record.</em></p></li>
+</ol>
+<hr>
+<p><strong>Start here →</strong> <a href="https://manual.obis.org/dna_data.html">manual.obis.org/dna_data.html</a></p>
+</div><div class="column" style="width:40%;">
+<h3 id="why-it-matters">Why it matters</h3>
+<blockquote>
+<p>eDNA captures biodiversity no other method can.<br>
+Publishing it in OBIS makes it<br>
+<strong>reusable, citable, and permanent.</strong></p>
+</blockquote>
+</div></div>
+<aside class="notes">
+<p>Close with energy. Remind the audience that the gap between eDNA data currently in OBIS and what could be there is enormous — their data can meaningfully fill it. If time allows, invite them to share what kind of eDNA data they have and talk about the right category/structure for their case.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1262,7 +1477,7 @@ setTimeout(() => initOBISMap('nodesmap', '#156082'), 300);
 </section>
 <section id="what-can-fair-data-do-1" class="slide level2 center">
 <h2>What can FAIR data do?</h2>
-<p>Geographic outlier detection - OBIS eDNA taxonomy QC tool at <a href="https://ednaqc.obis.org/">ednaqc.obis.org</a></p>
+<p>Geographic outlier detection - OBIS eDNA taxonomy <a href="https://ednaqc.obis.org/">QC tool</a></p>
 <p><a href="assets/figure_QCtool_example2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16"><img data-src="assets/figure_QCtool_example2.png"></a></p>
 <aside class="notes">
 
@@ -1285,8 +1500,8 @@ setTimeout(() => initOBISMap('nodesmap', '#156082'), 300);
 </section>
 <section id="edna-metabarcoding-key-information" class="slide level2 center">
 <h2>eDNA Metabarcoding: Key Information</h2>
-<div class="line-block"><strong>DwC Term Quick Reference Guide</strong> | <a href="https://dwc.tdwg.org/terms/">https://dwc.tdwg.org/terms/</a> |<br>
-<strong>DNA Extension term definitions</strong> | <a href="https://rs.gbif.org/extension/gbif/1.0/dna_derived_data_2024-07-11.xml">https://rs.gbif.org/extension/gbif/1.0/dna_derived_data_2024-07-11.xml</a> |</div>
+<div class="line-block"><strong>DNA Extension term definitions</strong> | <a href="https://rs.gbif.org/extension/gbif/1.0/dna_derived_data_2024-07-11.xml">rs.gbif.org/extension/gbif/1.0/dna_derived_data_2024-07-11.xml</a> |<br>
+<strong>DwC Term Quick Reference Guide</strong> | <a href="https://dwc.tdwg.org/terms/">dwc.tdwg.org/terms/</a> |</div>
 <p><em>Category 1 — DNA-derived occurrences — <code>basisOfRecord = MaterialSample</code></em></p>
 <p><span style="color:#E8A020; font-style:italic;">From field collection to taxonomy — what to capture at each step</span></p>
 <p>Step 1:⛵ <strong>Field Sampling</strong></p>
@@ -1304,23 +1519,23 @@ setTimeout(() => initOBISMap('nodesmap', '#156082'), 300);
 <tbody>
 <tr class="odd">
 <td>Coordinates, location names</td>
-<td>Event table: <span class="repo">…</span>, <span class="repo">…</span>, <span class="repo">…</span></td>
+<td>Event table: <code>...</code>, <code>...</code>, <code>...</code></td>
 </tr>
 <tr class="even">
 <td>Date, time</td>
-<td>Event table: <span class="repo">…</span>, <span class="repo">…</span></td>
+<td>Event table: <code>...</code>, <code>...</code></td>
 </tr>
 <tr class="odd">
 <td>Environmental measurements (temperature, salinity, depth…)</td>
-<td>eMoF table: <span class="repo">…</span>, <span class="repo">…</span>, <span class="repo">…</span></td>
+<td>eMoF table: <code>...</code>, <code>...</code>, <code>...</code></td>
 </tr>
 <tr class="even">
 <td>Sampling method / gear</td>
-<td>Event table: <span class="repo">…</span> and/or eMoF table</td>
+<td>Event table: <code>...</code> and/or eMoF table</td>
 </tr>
 <tr class="odd">
 <td>Sample volume, filter size</td>
-<td>DNA table: <span class="repo">…</span> , <span class="repo">…</span></td>
+<td>DNA table: <code>...</code> , <code>...</code></td>
 </tr>
 </tbody>
 </table>
@@ -1521,7 +1736,6 @@ setTimeout(() => initOBISMap('nodesmap', '#156082'), 300);
 </tbody>
 </table>
 <aside class="notes">
-<p><code>DNA_sequence</code> is the most important field, where the ASV/OTU sequence will be recorded. This field can then be searched with sequence alignment methods to, for example, find closely related sequences recorded in other studies, and will allow very powerful data comparison and analysis in the future.</p>
 <p>This is the last step before formatting — everything captured across the last 3 slides plus this one feeds into either the Occurrence table or the DNA extension. Reference database + pipeline (e.g.&nbsp;“DADA2 v1.18” + “SILVA 138”) matter a lot for reproducibility since taxonomy assignments can shift as databases update — this is what otu_class_appr and otu_db are for.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1567,7 +1781,7 @@ setTimeout(() => initOBISMap('nodesmap', '#156082'), 300);
 </tbody>
 </table>
 <aside class="notes">
-<p>⚠️ <code>samp_size</code> should be used to record the amount or size of sample (volume, mass or area) that was collected. Use this DNA table field instead of using <code>sampleSizeValue</code> in the Event table, because we are already using <code>sampleSizeValue</code> in the Occurrence table and the same field cannot be used in two different tables. This is the last step before formatting — everything captured across the last 3 slides plus this one feeds into either the Occurrence table or the DNA extension. Reference database + pipeline (e.g.&nbsp;“DADA2 v1.18” + “SILVA 138”) matter a lot for reproducibility since taxonomy assignments can shift as databases update — this is what otu_class_appr and otu_db are for.</p>
+<p>This is the last step before formatting — everything captured across the last 3 slides plus this one feeds into either the Occurrence table or the DNA extension. Reference database + pipeline (e.g.&nbsp;“DADA2 v1.18” + “SILVA 138”) matter a lot for reproducibility since taxonomy assignments can shift as databases update — this is what otu_class_appr and otu_db are for.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
