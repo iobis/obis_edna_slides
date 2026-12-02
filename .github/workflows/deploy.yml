@@ -1,10 +1,12 @@
 name: Deploy Quarto Reveal.js Slides
 
+# Builds main plus every workshop branch listed in scripts/build-site.sh.
+# Pushing to a workshop branch does not trigger this; to publish a change made
+# on one, run this workflow by hand from the Actions tab.
 on:
   push:
     branches:
       - main
-      - invemar-training
   workflow_dispatch:
 
 permissions:
@@ -13,18 +15,19 @@ permissions:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/invemar-training' || github.event_name == 'workflow_dispatch'
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Quarto (latest)
         uses: quarto-dev/quarto-actions/setup@v2
 
-      - name: Render Quarto website
-        run: quarto render
-        
+      - name: Render main and workshop branches
+        run: bash scripts/build-site.sh
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
