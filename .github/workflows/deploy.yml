@@ -1,35 +1,36 @@
-name: Deploy Quarto Reveal.js Slides
+name: Deploy redirects to the OBIS manual
 
-# Builds main plus every workshop branch listed in scripts/build-site.sh.
-# Pushing to a workshop branch does not trigger this; to publish a change made
-# on one, run this workflow by hand from the Actions tab.
+# The slides are built and published by iobis/manual, at manual.obis.org/slides/
+# (its scripts/add-slides.sh runs this repo's scripts/build-site.sh). To publish
+# a slide change, on main or on a workshop branch, run that repo's workflow from
+# its Actions tab, or wait for its weekly rebuild.
+#
+# This workflow only keeps the old address, iobis.github.io/obis_edna_slides/,
+# working for old links: it publishes the redirect pages in _old-site-redirects/
+# (made once by scripts/make-redirects.sh) to the gh-pages branch. Nothing is
+# rendered here.
 on:
   push:
     branches:
       - main
+    paths:
+      - "_old-site-redirects/**"
+      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  build-and-deploy:
+  deploy-redirects:
     runs-on: ubuntu-latest
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Set up Quarto (latest)
-        uses: quarto-dev/quarto-actions/setup@v2
-
-      - name: Render main and workshop branches
-        run: bash scripts/build-site.sh
-
-      - name: Deploy to GitHub Pages
+      - name: Publish redirect pages to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./_site
+          publish_dir: ./_old-site-redirects
