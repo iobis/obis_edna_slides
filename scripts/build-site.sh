@@ -31,4 +31,8 @@ echo "$WORKSHOPS" | while read -r branch folder; do
   # rather than the archived copies of those pages.
   sed -i -E 's#<a class="(navbar-brand|nav-link[^"]*)" href="(\./)?([^":/]+\.html)"#<a class="\1" href="../\3"#g' \
     "_site/$folder"/*.html
+  # Same for the "Return to Home" link in each deck's footer: go to the main
+  # slides home, not this workshop's archived copy of it.
+  sed -i -E 's#<a href="(\./)?index\.html">([^<]*Return to Home)#<a href="../index.html">\2#g' \
+    "_site/$folder"/*.html
 done
